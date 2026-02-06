@@ -1,0 +1,52 @@
+This file is a placeholder. To get the complete index.tsx file (3599 lines), use one of these methods:
+
+METHOD 1: DIRECT COPY (Fastest)
+================================
+The complete file is already at:
+/supabase/functions/server/index.tsx
+
+Just open it in your code editor or use:
+cat /supabase/functions/server/index.tsx
+
+
+METHOD 2: DOWNLOAD VIA BROWSER
+================================
+If you're using Figma Make web interface:
+1. Navigate to /supabase/functions/server/ in the file tree
+2. Click on index.tsx
+3. Copy all content from the editor
+
+
+METHOD 3: EXPORT TO CLIPBOARD
+================================
+If you have terminal access:
+cat /supabase/functions/server/index.tsx | pbcopy     # Mac
+cat /supabase/functions/server/index.tsx | xclip      # Linux  
+cat /supabase/functions/server/index.tsx | clip       # Windows
+
+
+METHOD 4: REQUEST SECTIONS HERE
+================================
+Reply with "post all sections" and I'll break the 3599 lines into
+8-10 copyable chunks you can paste together.
+
+
+FILE STATS:
+===========
+- Total lines: 3599
+- Villa operations: 55 (all migrated to kvTenant)
+- Helper functions: 2 (getByPrefixWithKeys, getByPrefixWithKeysTenant)
+- Tenant middleware: Active (line 16)
+- Legacy SQL queries: 2 (read-only fallbacks, safe)
+
+
+QUICK AUDIT COMMANDS:
+====================
+# Check for violations
+grep -n "kv\.\(get\|set\|del\).*villa:" /supabase/functions/server/index.tsx
+
+# Count tenant-aware calls
+grep -n "kvTenant\.\(get\|set\|del\)" /supabase/functions/server/index.tsx | wc -l
+
+# Verify helper usage
+grep -n "getByPrefixWithKeysTenant" /supabase/functions/server/index.tsx

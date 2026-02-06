@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+/* Premium Font Loading */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  
+  /* Refined Luxury Color Palette */
+  --emerald: #0E2F2B;
+  --emerald-dark: #0A2420;
+  --emerald-light: #12393A;
+  --gold: #C9A45C;
+  --gold-dark: #B8934D;
+  --gold-light: #D4B06E;
+  --ivory: #FAF8F4;
+  --ivory-dark: #F5F2ED;
+  --charcoal: #2A2A2A;
+  --charcoal-light: #3D3D3D;
+  --grey: #7A7A7A;
+  --grey-light: #A8A8A8;
+  --white: #FFFFFF;
+  
+  /* Multi-Tenant Theme Variables (dynamically set by useTenantConfig) */
+  --tenant-primary: #0E2F2B;  /* Default: Deep Emerald */
+  --tenant-accent: #C9A45C;   /* Default: Champagne Gold */
+  
+  /* Legacy support */
+  --teal: #0E2F2B;
+  --teal-dark: #0A2420;
+  --beige: #FAF8F4;
+  --beige-dark: #F5F2ED;
+  --gray-light: #F8F8F8;
+  --gray-medium: #E0E0E0;
+  --gray-text: #7A7A7A;
+  
+  /* Price Calculator Colors */
+  --pc-gold: #C9A45C;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  
+  /* Global zoom out by 25% - shows 25% more content on screen */
+  zoom: 0.75;
+}
+
+/* ✅ UX: Smooth scrolling for better navigation experience */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reset zoom for modals and fixed overlays - CRITICAL FIX */
+.modal-zoom-reset {
+  zoom: 1.33333; /* Counteracts the 0.75 body zoom (1 / 0.75 = 1.33333) */
+  transform: scale(1.33333);
+  transform-origin: center;
+}
+
+/* Premium text rendering */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Elegant serif headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Premium paragraph spacing */
+p {
+  margin-bottom: 1.25em;
+  line-height: 1.8;
+}
+
+/* Refined small text */
+.text-sm {
+  letter-spacing: 0.02em;
+}
+
+/* Premium uppercase labels */
+.uppercase {
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+/* Font family utilities */
+.font-cormorant {
+  font-family: var(--font-serif);
+}
+
+.font-inter {
+  font-family: var(--font-sans);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+/* Thin scrollbar for dropdowns */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+.scrollbar-track-gray-100::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.scrollbar-thumb-\[\#C9A45C\]::-webkit-scrollbar-thumb {
+  background: #C9A45C;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--gold);
+  color: white;
+}
+
+/* Premium animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Premium shadows */
+.shadow-luxury {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-luxury-lg {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-luxury-hover {
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15), 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Gradient overlays */
+.overlay-dark {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6));
+}
+
+.overlay-dark-strong {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Premium button hover effects */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-luxury:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Decorative elements */
+.decorative-line {
+  position: relative;
+}
+
+.decorative-line::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Elegant divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gray-medium), transparent);
+  margin: 4rem 0;
+}
+
+/* Premium image overlay */
+.img-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.img-overlay:hover::after {
+  opacity: 1;
+}
+
+/* Smooth transitions */
+.transition-luxury {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === Price Calculator Slider (hairline track + gold fill) === */
+.pc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: grab;
+  height: 24px; /* room for thumb; track remains 2px */
+}
+
+.pc-range:active {
+  cursor: grabbing;
+}
+
+.pc-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--pc-gold) 0%,
+    var(--pc-gold) var(--pc-fill),
+    rgba(255, 255, 255, 0.28) var(--pc-fill),
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.pc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--pc-gold);
+  border: none;
+  margin-top: -6px; /* centers thumb on 2px track */
+  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.22);
+  transition: box-shadow 160ms ease, filter 160ms ease;
+}
+
+.pc-range:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(201, 162, 77, 0.28);
+  filter: brightness(1.05);
+}
+
+.pc-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(201, 162, 77, 0.32);
+}
+
+.pc-range::-moz-range-track {
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.pc-range::-moz-range-progress {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--pc-gold);
+}
+
+.pc-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--pc-gold);
+  border: none;
+  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.22);
+  transition: box-shadow 160ms ease, filter 160ms ease;
+}
+
+.pc-range:hover::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(201, 162, 77, 0.28);
+  filter: brightness(1.05);
+}
+
+.pc-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(201, 162, 77, 0.32);
+}
+
+.pc-range:focus {
+  outline: none;
+}
+
+/* Calculator checkbox styling */
+.calculator-checkbox {
+  border-radius: 0;
+}
+
+.calculator-checkbox:checked {
+  border-radius: 0;
+}
